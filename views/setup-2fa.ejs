@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Setup Two-Factor Authentication</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Setup 2FA</h2>
+        <p>Scan this QR code using Google Authenticator.</p>
+
+        <img src="<%= qrCode %>" alt="2FA QR Code" width="200">
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/setup-2fa" method="POST">
+            <input type="text" name="token"
+                placeholder="Enter 6-digit code"
+                inputmode="numeric" pattern="[0-9]{6}"
+                maxlength="6" required>
+            <button type="submit">Verify & Enable 2FA</button>
+        </form>
+    </div>
+</body>
+</html>

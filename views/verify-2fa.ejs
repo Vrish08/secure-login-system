@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify 2FA</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Two-Factor Verification</h2>
+        <p>Enter the six-digit code from Google Authenticator.</p>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/verify-2fa" method="POST">
+            <input type="text" name="token"
+                placeholder="Enter 6-digit code"
+                inputmode="numeric" pattern="[0-9]{6}"
+                maxlength="6" required>
+            <button type="submit">Verify Login</button>
+        </form>
+    </div>
+</body>
+</html>
